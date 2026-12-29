@@ -1,0 +1,12 @@
+{
+  "name": "southern-coast-packing-pos",
+  "version": "1.0.0",
+  "description": "Southern Coast Exports (Pvt) Ltd — Offline-First Packing Materials Inventory & Traceback PWA with MongoDB Atlas Sync",
+  "private": true,
+  "dependencies": {
+    "mongodb": "^6.12.0"
+  },
+  "engines": {
+    "node": "26.x"
+  }
+}
