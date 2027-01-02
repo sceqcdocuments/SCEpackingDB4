@@ -1,0 +1,391 @@
+/* Southern Coast Exports (Pvt) Ltd - Core Styles & Strict A4 Print Engine */
+
+:root {
+  --sce-navy: #0b3c4d;
+  --sce-teal: #0e6f8c;
+  --sce-sky: #0284c7;
+  --sce-surface: #f3f7f9;
+  --sce-border: #d5e2e8;
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--sce-surface);
+  color: #0f172a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Login background screen */
+#login-screen {
+  background-image: url('../assets/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.login-overlay {
+  background: linear-gradient(135deg, rgba(7, 41, 54, 0.80) 0%, rgba(14, 111, 140, 0.56) 55%, rgba(7, 41, 54, 0.82) 100%);
+  backdrop-filter: blur(2px);
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.45);
+}
+
+/* Creator watermark (small, visible, non-interactive) */
+.sce-watermark {
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+}
+.sce-watermark-login {
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  z-index: 20;
+  color: rgba(255, 255, 255, 0.68);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+.sce-watermark-settings {
+  color: rgba(15, 23, 42, 0.42);
+  text-align: right;
+  margin-top: 14px;
+  padding-right: 4px;
+}
+
+/* Reusable form controls */
+.sce-input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  background-color: #fff;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sce-input:focus {
+  outline: none;
+  border-color: var(--sce-teal);
+  box-shadow: 0 0 0 3px rgba(14, 111, 140, 0.16);
+}
+.sce-input:disabled,
+.sce-input[readonly] {
+  background-color: #f1f5f9;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.sce-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #475569;
+  margin-bottom: 0.3rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0e6f8c 0%, #0b4f66 100%);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.7rem;
+  padding: 0.58rem 1rem;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: transform 0.08s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 2px 6px rgba(11, 79, 102, 0.24);
+}
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(11, 79, 102, 0.32);
+  filter: brightness(1.04);
+}
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Sidebar active nav item */
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.08) 100%);
+  color: #fff;
+  border-left: 3px solid #7dd3fc;
+}
+
+/* Mobile bottom bar safe area */
+.mobile-bottom-nav {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+/* Inspection Matrix Checkboxes */
+.insp-check-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+}
+.insp-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 4px;
+  user-select: none;
+  line-height: 1.2;
+}
+.insp-check-label input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #0e6f8c;
+  cursor: pointer;
+}
+.insp-check-label.val-yes.checked {
+  background: #dcfce7;
+  color: #166534;
+}
+.insp-check-label.val-no.checked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.insp-check-label.val-na.checked {
+  background: #e2e8f0;
+  color: #334155;
+}
+.insp-cell-blank {
+  background: repeating-linear-gradient(
+    -45deg,
+    #f1f5f9,
+    #f1f5f9 5px,
+    #e2e8f0 5px,
+    #e2e8f0 6px
+  );
+  color: #94a3b8;
+}
+
+/* Safe toast animation */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.toast-item {
+  animation: toastSlideIn 0.22s ease;
+}
+
+/* Print Preview Sheet (on screen) */
+.a4-sheet {
+  background: #fff;
+  color: #000;
+  margin: 0 auto;
+  padding: 12mm 12mm;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.22);
+  border: 1px solid #cbd5e1;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+.a4-sheet.portrait {
+  width: 210mm;
+  min-height: 297mm;
+}
+.a4-sheet.landscape {
+  width: 297mm;
+  min-height: 210mm;
+}
+.a4-sheet table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.a4-sheet th,
+.a4-sheet td {
+  border: 1px solid #1e293b;
+  padding: 4px 6px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+.a4-sheet th {
+  background-color: #eef3f6;
+  font-weight: 700;
+  text-align: left;
+}
+.a4-doc-control td,
+.a4-doc-control th {
+  font-size: 9.5px;
+  padding: 3px 5px;
+  border: 1px solid #1e293b;
+}
+.a4-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.a4-sign-line {
+  border-top: 1px dotted #0f172a;
+  padding-top: 5px;
+  margin-top: 38px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.a4-print-check {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #000;
+  text-align: center;
+  line-height: 8px;
+  font-size: 8px;
+  font-weight: 700;
+  margin-right: 2px;
+  vertical-align: middle;
+}
+
+/* Responsive table wrapper on small screens */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide number input spinners cleanly where needed */
+.no-spin::-webkit-inner-spin-button,
+.no-spin::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* =========================================================
+   STRICT A4 @media print ENGINE
+   ========================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body.print-landscape {
+    /* Orientation is handled dynamically via injected @page style tag in print.js */
+  }
+
+  html, body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  #login-screen,
+  #app-shell,
+  #toast-container,
+  #modal-root {
+    display: none !important;
+  }
+
+  #print-modal {
+    position: static !important;
+    display: block !important;
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    inset: auto !important;
+  }
+
+  #print-toolbar {
+    display: none !important;
+  }
+
+  #print-preview-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .a4-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    width: 100% !important;
+    min-height: auto !important;
+    page-break-after: auto;
+  }
+
+  .a4-sheet th {
+    background-color: #eef3f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .insp-cell-blank-print {
+    background-color: #e5e7eb !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .a4-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
